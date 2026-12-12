@@ -3,14 +3,15 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
-import { localBusinessLd, abs } from "@/lib/seo";
+import { localBusinessLd, websiteLd, abs } from "@/lib/seo";
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Signs & Vehicle Graphics in ${site.address.city}`, template: `%s | ${site.name}` },
-  description: `Business signs, vehicle graphics and vehicle wraps in ${site.address.city} and ${site.address.region}. Designed, printed and fitted locally.`,
+  title: { default: `Sign & Graphics Company in ${site.address.city} | ${site.name}`, template: `%s | ${site.titleBrand}` },
+  description: `Business signs, shop front signs, car signs, van graphics and part wraps in ${site.address.city} and ${site.address.region}. Designed, printed and fitted locally.`,
   alternates: { canonical: abs("/") },
   robots: { index: true, follow: true },
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} van graphics in Oldham` }] },
   verification: { google: "phMxg3ZDLlrp8zdYLkBx2UL_xBfJnPKs-bFbLfl29Ek" },
 };
 export const viewport = { themeColor: "#0b0b0d", width: "device-width", initialScale: 1 };
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
       <body>
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2JZPVX6" height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="gtm" /></noscript>
         <JsonLd data={localBusinessLd()} />
+        <JsonLd data={websiteLd()} />
         <Header />
         <main id="main">{children}</main>
         <Footer />

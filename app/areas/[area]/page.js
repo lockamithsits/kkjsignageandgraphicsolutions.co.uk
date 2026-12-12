@@ -36,8 +36,8 @@ export default async function Area({ params }) {
       <JsonLd data={crumbLd(crumbs)} />
       <section className="hero"><div className="wrap">
         <p className="eyebrow">{a.name}</p>
-        <h1>Signs, Graphics & Vehicle Wraps in {a.name}</h1>
-        <p className="lead">{home ? `We are based right here in ${a.name}.` : `We are ${site.address.city}-based and serve businesses in ${a.name} and across ${site.address.region}.`} From a single shop sign to a full fleet, we handle design, printing and fitting.</p>
+        <h1>Signs, Car Signs & Vehicle Graphics in {a.name}</h1>
+        <p className="lead">{home ? `We are based right here in ${a.name}.` : `We are ${site.address.city}-based and serve businesses in ${a.name} and across ${site.address.region}.`} From a business sign or shop front sign to van graphics, car signs and part wraps, we handle design, printing and fitting.</p>
         <Link className="btn" href="/contact/#quote">Get a quote</Link>
       </div></section>
       <Crumbs items={crumbs} />

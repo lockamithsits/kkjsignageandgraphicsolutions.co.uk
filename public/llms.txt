@@ -1,12 +1,26 @@
 # KKJ Signage & Graphic Solutions
-> Signs, vehicle and car graphics, van logos and part wraps in Oldham, Greater Manchester and the North West of England.
-
-## Key pages
-- /signs-oldham/ : all types of business and shopfront signs
-- /vehicle-graphics/ : van and car graphics with your business logo
-- /vehicle-wraps/ : part vehicle wraps
-- /gallery/ : completed work
-- /contact/ : quote and contact details
+> Sign maker and vehicle graphics business in Oldham, serving Greater Manchester and the North West of England. Designs, makes and fits business signs, shop front signs, van graphics, car signs, part wraps and plant machinery graphics.
 
 Phone: 07425 431626
 Email: kkjgrafix@gmail.com
+Not offered: full colour-change wraps, modular wrap systems, bus wraps (check with the business before assuming).
+
+## Signs
+- /signs-oldham/ : business signs in Oldham
+- /shop-front-signs-oldham/ : shop front signs
+- /sign-makers-manchester/ : sign makers serving Manchester
+- /sign-and-graphics-oldham/ : signs and graphics
+
+## Vehicle graphics
+- /vehicle-graphics/ : vehicle graphics overview
+- /car-signs-oldham/ : car signs and car graphics
+- /van-graphics-oldham/ : van graphics
+- /plant-machinery-graphics-oldham/ : chevron and branding for plant
+- /part-wraps-oldham/ : part wraps
+- /car-wrapping-oldham/ : car wrapping (part wraps)
+- /roof-wrapping-oldham/ : roof wraps
+
+## Guides
+- /guides/ : practical guides on signs, permission, costs, wraps and aftercare
+- /gallery/ : completed work
+- /contact/ : quote request and contact details

@@ -36,10 +36,21 @@ export function CtaBand({ title = "Ready to get your brand seen?" }) {
   );
 }
 
-// Shows a real photo when provided, else a clearly marked placeholder.
-export function Photo({ src, alt, label = "Add your real photo here", ratio = "16/10" }) {
-  if (src) return <img src={src} alt={alt} loading="lazy" style={{ aspectRatio: ratio }} className="photo" />;
-  return <div className="photo ph" role="img" aria-label={alt} style={{ aspectRatio: ratio }}><span>{label}</span></div>;
+// Responsive, optimised photo: AVIF + WebP, srcset, explicit width/height (no layout shift).
+export const imgUrl = (g, w, ext = "webp") => `/images/gallery/${g.slug}-${w}.${ext}`;
+export function Photo({ img, alt, label = "Add your real photo here", ratio = "4/3", priority = false, sizes = "(max-width: 860px) 100vw, 50vw", cover = false }) {
+  if (!img) return <div className="photo ph" role="img" aria-label={alt} style={{ aspectRatio: ratio }}><span>{label}</span></div>;
+  const set = (ext) => img.widths.map((w) => `${imgUrl(img, w, ext)} ${w}w`).join(", ");
+  const big = img.widths[img.widths.length - 1];
+  return (
+    <picture>
+      <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+      <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
+      <img src={imgUrl(img, big)} srcSet={set("webp")} sizes={sizes} width={img.w} height={img.h} alt={alt || img.alt}
+        loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async"
+        className="photo" style={cover ? { aspectRatio: ratio, objectFit: "cover" } : { height: "auto" }} />
+    </picture>
+  );
 }
 
 export function Trust() {

@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { site, fullAddress } from "@/lib/site";
-import { services, areas } from "@/lib/data";
+import { byGroup, areas } from "@/lib/data";
+import { guides } from "@/lib/guides";
 
 export default function Footer() {
+  const L = (items, href) => <ul>{items.map((s) => <li key={s.slug}><Link href={href(s)}>{s.short || s.name}</Link></li>)}</ul>;
   return (
     <footer className="ftr">
       <div className="wrap ftr-grid">
         <div>
           <p className="logo">{site.name}</p>
-          <p className="muted">Signs, vehicle graphics and wraps for businesses in {site.address.city} and {site.address.region}.</p>
+          <p className="muted">Sign makers and vehicle graphics specialists based in {site.address.city}, serving {site.address.region} and the North West of England.</p>
           <address>
             {fullAddress()}<br />
             <a href={`tel:${site.phoneTel}`}>{site.phone}</a><br />
@@ -17,28 +19,21 @@ export default function Footer() {
           </address>
           {site.hours && <p className="muted">{site.hours}</p>}
         </div>
+        <div><h2 className="ftr-h">Signs</h2>{L(byGroup("signs"), (s) => `/${s.slug}/`)}</div>
+        <div><h2 className="ftr-h">Vehicle graphics</h2>{L(byGroup("vehicles"), (s) => `/${s.slug}/`)}</div>
         <div>
-          <h2 className="ftr-h">Services</h2>
-          <ul>{services.map((s) => <li key={s.slug}><Link href={`/${s.slug}/`}>{s.short}</Link></li>)}</ul>
-        </div>
-        <div>
-          <h2 className="ftr-h">Areas we cover</h2>
-          <ul>{areas.slice(0, 8).map((a) => <li key={a.slug}><Link href={`/areas/${a.slug}/`}>{a.name}</Link></li>)}</ul>
-        </div>
-        <div>
-          <h2 className="ftr-h">Company</h2>
-          <ul>
-            <li><Link href="/about/">About</Link></li>
-            <li><Link href="/gallery/">Gallery</Link></li>
-            <li><Link href="/faq/">FAQ</Link></li>
-            <li><Link href="/contact/">Contact</Link></li>
-            <li><Link href="/privacy/">Privacy</Link></li>
-            <li><Link href="/terms/">Terms</Link></li>
-            <li><a href="/llms.txt">llms.txt</a></li>
-          </ul>
+          <h2 className="ftr-h">Guides</h2>
+          <ul>{guides.slice(0, 5).map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}/`}>{g.short}</Link></li>)}<li><Link href="/guides/">All guides</Link></li></ul>
         </div>
       </div>
-      <div className="wrap ftr-bot">© {new Date().getFullYear()} {site.legalName}. All rights reserved.</div>
+      <div className="wrap ftr-areas">
+        <h2 className="ftr-h">Areas we cover</h2>
+        <p>{areas.map((a, i) => <span key={a.slug}><Link href={`/areas/${a.slug}/`}>{a.name}</Link>{i < areas.length - 1 ? " · " : ""}</span>)}</p>
+      </div>
+      <div className="wrap ftr-bot">
+        <span>© {new Date().getFullYear()} {site.legalName}. {site.address.city}, {site.address.region}.</span>
+        <span><Link href="/about/">About</Link> · <Link href="/gallery/">Our work</Link> · <Link href="/contact/">Contact</Link> · <Link href="/privacy/">Privacy</Link> · <Link href="/terms/">Terms</Link> · <a href="/llms.txt">llms.txt</a></span>
+      </div>
     </footer>
   );
 }
