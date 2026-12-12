@@ -1,5 +1,6 @@
 import JsonLd from "@/components/JsonLd";
-import { Crumbs, CtaBand, Photo, imgUrl } from "@/components/Bits";
+import { Crumbs, CtaBand, imgUrl } from "@/components/Bits";
+import GalleryGrid from "@/components/GalleryGrid";
 import { site } from "@/lib/site";
 import { meta, abs } from "@/lib/seo";
 
@@ -30,9 +31,7 @@ export default function Gallery() {
           <section key={c} className={`s ${i % 2 ? "alt" : ""}`}>
             <div className="wrap">
               <h2>{title}</h2><p className="muted">{desc}</p>
-              <div className="masonry">
-                {items.map((x) => <figure key={x.slug} style={{ margin: 0 }}><Photo img={x} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" /><figcaption className="muted small">{x.cap}</figcaption></figure>)}
-              </div>
+              <GalleryGrid items={items} all={g} />
             </div>
           </section>
         );

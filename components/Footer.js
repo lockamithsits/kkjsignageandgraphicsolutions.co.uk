@@ -9,6 +9,7 @@ export default function Footer() {
     <footer className="ftr">
       <div className="wrap ftr-grid">
         <div>
+          <Link href="/" className="logo-img" aria-label={`${site.name} home`}><img src="/brand/logo-96.png" srcSet="/brand/logo-96.png 1x, /brand/logo-192.png 2x" width="195" height="96" alt={site.name} loading="lazy" /></Link>
           <p className="logo">{site.name}</p>
           <p className="muted">Sign makers and vehicle graphics specialists based in {site.address.city}, serving {site.address.region} and the North West of England.</p>
           <address>

@@ -1,6 +1,7 @@
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Interactions from "@/components/Interactions";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { localBusinessLd, websiteLd, abs } from "@/lib/seo";
@@ -12,6 +13,8 @@ export const metadata = {
   alternates: { canonical: abs("/") },
   robots: { index: true, follow: true },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} van graphics in Oldham` }] },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon-32.png", sizes: "32x32", type: "image/png" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
+  manifest: "/site.webmanifest",
   verification: { google: "phMxg3ZDLlrp8zdYLkBx2UL_xBfJnPKs-bFbLfl29Ek" },
 };
 export const viewport = { themeColor: "#0b0b0d", width: "device-width", initialScale: 1 };
@@ -30,6 +33,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Interactions />
         <div className="sticky-call">
           <a className="btn" href={`tel:${site.phoneTel}`}>Call</a>
           <a className="btn btn-ghost" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>
